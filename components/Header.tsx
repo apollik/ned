@@ -22,23 +22,23 @@ export default function Header() {
   ];
 
   return (
-    <header className="bg-card border-b border-border sticky top-0 z-50">
+    <header className="bg-card border-b border-border sticky top-0 z-50 min-h-[60px] sm:min-h-[80px]">
       <div className="container">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-16 sm:h-20 py-2">
           <Link href="/" className="flex items-center space-x-3">
             <img 
               src="/photo_5237934002017532916_y.jpg" 
               alt="Мир Недвижимости" 
-              className="w-12 h-12 rounded-lg object-cover"
+              className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg object-cover flex-shrink-0"
             />
-            <div>
-              <h1 className="text-2xl font-bold text-foreground">Мир Недвижимости</h1>
-              <p className="text-sm text-muted-foreground">Агентство недвижимости</p>
+            <div className="min-w-0">
+              <h1 className="text-lg sm:text-2xl font-bold text-foreground leading-tight">Мир Недвижимости</h1>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-tight">Агентство недвижимости</p>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex space-x-1">
+          <nav className="hidden lg:flex space-x-1 flex-shrink-0">
             {navigation.map((item) => {
               const Icon = item.icon;
               return (
@@ -46,7 +46,7 @@ export default function Header() {
                   key={item.name}
                   href={item.href}
                   className={cn(
-                    'flex items-center space-x-2 px-4 py-3 rounded-lg text-base font-medium transition-colors',
+                    'flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap',
                     pathname === item.href
                       ? 'bg-primary text-primary-foreground'
                       : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
@@ -63,7 +63,7 @@ export default function Header() {
           <Button
             variant="ghost"
             size="sm"
-            className="lg:hidden"
+            className="lg:hidden flex-shrink-0 p-2"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -72,8 +72,8 @@ export default function Header() {
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden border-t border-border bg-card">
-            <nav className="py-4 space-y-2">
+          <div className="lg:hidden border-t border-border bg-card overflow-hidden">
+            <nav className="py-2 space-y-1">
               {navigation.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -82,13 +82,13 @@ export default function Header() {
                     href={item.href}
                     onClick={() => setIsMobileMenuOpen(false)}
                     className={cn(
-                      'flex items-center space-x-3 px-4 py-3 rounded-lg text-base font-medium transition-colors',
+                      'flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
                       pathname === item.href
                         ? 'bg-primary text-primary-foreground'
                         : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
                     )}
                   >
-                    <Icon className="w-5 h-5" />
+                    <Icon className="w-4 h-4 flex-shrink-0" />
                     <span>{item.name}</span>
                   </Link>
                 );

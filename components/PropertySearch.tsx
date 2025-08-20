@@ -31,11 +31,11 @@ export default function PropertySearch() {
   ];
 
   return (
-    <Card className="bg-card/80 backdrop-blur-sm">
-      <CardContent className="p-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+    <Card className="bg-card/80 backdrop-blur-sm mx-2 sm:mx-0">
+      <CardContent className="p-3 sm:p-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-6">
           <Select value={filters.type} onValueChange={(value) => setFilters(prev => ({ ...prev, type: value }))}>
-            <SelectTrigger>
+            <SelectTrigger className="h-10 sm:h-auto text-sm sm:text-base">
               <SelectValue placeholder="Тип недвижимости" />
             </SelectTrigger>
             <SelectContent>
@@ -46,7 +46,7 @@ export default function PropertySearch() {
           </Select>
 
           <Select value={filters.district} onValueChange={(value) => setFilters(prev => ({ ...prev, district: value }))}>
-            <SelectTrigger>
+            <SelectTrigger className="h-10 sm:h-auto text-sm sm:text-base">
               <SelectValue placeholder="Район" />
             </SelectTrigger>
             <SelectContent>
@@ -63,6 +63,7 @@ export default function PropertySearch() {
             placeholder="Цена от (₽)"
             value={filters.minPrice}
             onChange={(e) => setFilters(prev => ({ ...prev, minPrice: e.target.value }))}
+            className="h-10 sm:h-auto text-sm sm:text-base"
           />
 
           <Input
@@ -70,10 +71,11 @@ export default function PropertySearch() {
             placeholder="Цена до (₽)"
             value={filters.maxPrice}
             onChange={(e) => setFilters(prev => ({ ...prev, maxPrice: e.target.value }))}
+            className="h-10 sm:h-auto text-sm sm:text-base"
           />
         </div>
 
-        <Button onClick={handleSearch} size="lg" className="w-full text-lg py-6">
+        <Button onClick={handleSearch} size="lg" className="w-full text-sm sm:text-lg py-4 sm:py-6">
           <Search className="w-5 h-5 mr-2" />
           Найти недвижимость
         </Button>
